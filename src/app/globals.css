@@ -3,6 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --resq-red: #FF3B30;
+  --resq-dark: #1C1C1E;
+  --resq-orange: #FF9500;
+  --resq-green: #30D158;
+  --resq-blue: #0A84FF;
+  --resq-gray: #2C2C2E;
+  --resq-light: #F2F2F7;
 }
 
 @theme inline {
@@ -24,3 +31,38 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Pulse animation for SOS button */
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255, 59, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+.pulse-red {
+  animation: pulse-red 1.5s infinite;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Status badge colors */
+.status-pending   { background: #FF9500; }
+.status-assigned  { background: #0A84FF; }
+.status-en_route  { background: #BF5AF2; }
+.status-on_scene  { background: #FF3B30; }
+.status-resolved  { background: #30D158; }
+
+.severity-critical { color: #FF3B30; }
+.severity-urgent   { color: #FF9500; }
+.severity-moderate { color: #30D158; }
+
+
+
